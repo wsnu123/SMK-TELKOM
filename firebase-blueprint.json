@@ -1,0 +1,332 @@
+{
+  "entities": {
+    "Pegawai": {
+      "title": "Pegawai",
+      "description": "Profil pegawai administrasi SMK Telkom Purwokerto yang terhubung dengan akun Firebase Auth.",
+      "type": "object",
+      "properties": {
+        "nip": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "description": "Nomor Induk Pegawai (NIP) unik."
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Nama lengkap pegawai."
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "Kesiswaan/SIS",
+            "Kurikulum/KUR",
+            "Humas/HUM",
+            "Sarpras/SAR",
+            "Logistik/LOG",
+            "Umum/UM",
+            "SDM/SDM"
+          ],
+          "description": "Unit kerja resmi di SMK Telkom Purwokerto."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID Firebase Auth pemilik profil pegawai."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan profil dari serverTimestamp."
+        }
+      },
+      "required": ["nip", "nama", "unit", "ownerUid", "created_at"]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Registri akun admin dan staf tata usaha berwenang yang dikelola dari menu Kelola Admin.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$",
+          "description": "Alamat email Google terverifikasi milik admin/staf."
+        },
+        "nip": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "description": "Nomor Induk Pegawai."
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Nama lengkap admin/staf."
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "Kesiswaan/SIS",
+            "Kurikulum/KUR",
+            "Humas/HUM",
+            "Sarpras/SAR",
+            "Logistik/LOG",
+            "Umum/UM",
+            "SDM/SDM"
+          ],
+          "description": "Unit kerja resmi."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Admin TU", "Kepala Sekolah", "Staf Unit"],
+          "description": "Peran akses manajemen persuratan."
+        },
+        "aktif": {
+          "type": "boolean",
+          "description": "Menandakan akun admin aktif atau dinonaktifkan."
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "nip", "nama", "unit", "role", "aktif", "created_by", "created_at"]
+    },
+    "SuratKeluar": {
+      "title": "SuratKeluar",
+      "description": "Arsip surat keluar resmi SMK Telkom Purwokerto.",
+      "type": "object",
+      "properties": {
+        "no_urut": { "type": "string", "minLength": 1, "maxLength": 20, "pattern": "^[A-Za-z0-9.-]+$" },
+        "tgl_surat": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "unit_pengirim": {
+          "type": "string",
+          "enum": ["Kesiswaan/SIS", "Kurikulum/KUR", "Humas/HUM", "Sarpras/SAR", "Logistik/LOG", "Umum/UM", "SDM/SDM"]
+        },
+        "nomor_surat": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "ditujukan_kepada": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "lampiran": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "perihal": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "sifat_surat": { "type": "string", "enum": ["Biasa", "Penting", "Segera", "Rahasia"] },
+        "status_surat": { "type": "string", "enum": ["Draft", "Menunggu TTD", "Terkirim"] },
+        "berkas_nama": { "type": "string", "maxLength": 180 },
+        "berkas_tipe": { "type": "string", "maxLength": 80 },
+        "berkas_url": { "type": "string", "maxLength": 900000 },
+        "created_by": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Za-z0-9._-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["no_urut", "tgl_surat", "unit_pengirim", "nomor_surat", "ditujukan_kepada", "lampiran", "perihal", "created_by", "ownerUid", "created_at"]
+    },
+    "SuratMasuk": {
+      "title": "SuratMasuk",
+      "description": "Arsip surat masuk resmi SMK Telkom Purwokerto.",
+      "type": "object",
+      "properties": {
+        "no_urut": { "type": "string", "minLength": 1, "maxLength": 20, "pattern": "^[A-Za-z0-9.-]+$" },
+        "tgl_surat": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "unit_pengirim": {
+          "type": "string",
+          "enum": ["Kesiswaan/SIS", "Kurikulum/KUR", "Humas/HUM", "Sarpras/SAR", "Logistik/LOG", "Umum/UM", "SDM/SDM"]
+        },
+        "nomor_surat": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "asal_surat": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "lampiran": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "perihal": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "sifat_surat": { "type": "string", "enum": ["Biasa", "Penting", "Segera", "Rahasia"] },
+        "status_surat": { "type": "string", "enum": ["Diterima", "Diteruskan ke Kepsek", "Didisposisi", "Selesai"] },
+        "berkas_nama": { "type": "string", "maxLength": 180 },
+        "berkas_tipe": { "type": "string", "maxLength": 80 },
+        "berkas_url": { "type": "string", "maxLength": 900000 },
+        "created_by": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Za-z0-9._-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["no_urut", "tgl_surat", "unit_pengirim", "nomor_surat", "asal_surat", "lampiran", "perihal", "created_by", "ownerUid", "created_at"]
+    },
+    "Disposisi": {
+      "title": "Disposisi",
+      "description": "Lembar disposisi pimpinan terkait surat masuk.",
+      "type": "object",
+      "properties": {
+        "surat_masuk_id": { "type": "string", "maxLength": 128 },
+        "nomor_surat": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "asal_surat": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "perihal": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "dari_pimpinan": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tujuan_unit": {
+          "type": "string",
+          "enum": ["Kesiswaan/SIS", "Kurikulum/KUR", "Humas/HUM", "Sarpras/SAR", "Logistik/LOG", "Umum/UM", "SDM/SDM"]
+        },
+        "instruksi": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "sifat_disposisi": { "type": "string", "enum": ["Biasa", "Penting", "Segera", "Rahasia"] },
+        "tenggat_waktu": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "status_disposisi": { "type": "string", "enum": ["Menunggu", "Diproses", "Selesai"] },
+        "created_by": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Za-z0-9._-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nomor_surat", "asal_surat", "perihal", "dari_pimpinan", "tujuan_unit", "instruksi", "sifat_disposisi", "tenggat_waktu", "status_disposisi", "created_by", "ownerUid", "created_at"]
+    },
+    "BookingFasilitas": {
+      "title": "BookingFasilitas",
+      "description": "Jadwal peminjaman fasilitas sekolah dan antrian otomatis anti-bentrok.",
+      "type": "object",
+      "properties": {
+        "no_urut": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "nomor_surat": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "fasilitas": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "tgl_pengajuan": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "tgl_pemakaian": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "jam_mulai": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "jam_selesai": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "pemohon": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "unit_pj": {
+          "type": "string",
+          "enum": ["Kesiswaan/SIS", "Kurikulum/KUR", "Humas/HUM", "Sarpras/SAR", "Logistik/LOG", "Umum/UM", "SDM/SDM"]
+        },
+        "keperluan": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "status_booking": { "type": "string", "enum": ["Disetujui", "Daftar Tunggu", "Selesai", "Dibatalkan"] },
+        "created_by": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Za-z0-9._-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["no_urut", "nomor_surat", "fasilitas", "tgl_pengajuan", "tgl_pemakaian", "jam_mulai", "jam_selesai", "pemohon", "unit_pj", "keperluan", "status_booking", "created_by", "ownerUid", "created_at"]
+    },
+    "PermohonanTamu": {
+      "title": "PermohonanTamu",
+      "description": "Pengajuan surat atau peminjaman fasilitas dari tamu/instansi luar (berisi PII kontak, hanya dapat dibaca Admin).",
+      "type": "object",
+      "properties": {
+        "kode_tiket": { "type": "string", "minLength": 14, "maxLength": 32, "pattern": "^TAMU-[0-9]{8}-[A-Z0-9]{4,8}$" },
+        "kategori_pemohon": { "type": "string", "enum": ["siswa-alumni", "mahasiswa", "tamu"] },
+        "kode_formulir": { "type": "string", "maxLength": 60 },
+        "jenis_layanan": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "nama_pengirim": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "instansi": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "kontak": { "type": "string", "minLength": 5, "maxLength": 60 },
+        "unit_tujuan": {
+          "type": "string",
+          "enum": ["Kesiswaan/SIS", "Kurikulum/KUR", "Humas/HUM", "Sarpras/SAR", "Logistik/LOG", "Umum/UM", "SDM/SDM"]
+        },
+        "nomor_surat_tamu": { "type": "string", "maxLength": 120 },
+        "perihal": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "detail_isian": { "type": "string", "maxLength": 6000 },
+        "berkas_nama": { "type": "string", "maxLength": 180 },
+        "berkas_tipe": { "type": "string", "maxLength": 80 },
+        "berkas_url": { "type": "string", "maxLength": 900000 },
+        "fasilitas": { "type": "string", "maxLength": 100 },
+        "tgl_pemakaian": { "type": "string", "maxLength": 10 },
+        "jam_mulai": { "type": "string", "maxLength": 5 },
+        "jam_selesai": { "type": "string", "maxLength": 5 },
+        "status_tiket": { "type": "string", "enum": ["Diajukan", "Diproses", "Disetujui", "Ditolak"] },
+        "catatan_admin": { "type": "string", "maxLength": 400 },
+        "nomor_registrasi": { "type": "string", "maxLength": 120 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kode_tiket", "jenis_layanan", "nama_pengirim", "instansi", "kontak", "unit_tujuan", "perihal", "status_tiket", "created_at"]
+    },
+    "StatusTiketPublik": {
+      "title": "StatusTiketPublik",
+      "description": "Cermin status tiket pelacakan tamu bebas-PII (tanpa nomor kontak/email) untuk pelacakan status mandiri.",
+      "type": "object",
+      "properties": {
+        "kode_tiket": { "type": "string", "minLength": 14, "maxLength": 32, "pattern": "^TAMU-[0-9]{8}-[A-Z0-9]{4,8}$" },
+        "kategori_pemohon": { "type": "string", "enum": ["siswa-alumni", "mahasiswa", "tamu"] },
+        "jenis_layanan": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "instansi": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "unit_tujuan": {
+          "type": "string",
+          "enum": ["Kesiswaan/SIS", "Kurikulum/KUR", "Humas/HUM", "Sarpras/SAR", "Logistik/LOG", "Umum/UM", "SDM/SDM"]
+        },
+        "perihal_singkat": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "fasilitas": { "type": "string", "maxLength": 100 },
+        "tgl_pemakaian": { "type": "string", "maxLength": 10 },
+        "jam_mulai": { "type": "string", "maxLength": 5 },
+        "jam_selesai": { "type": "string", "maxLength": 5 },
+        "status_tiket": { "type": "string", "enum": ["Diajukan", "Diproses", "Disetujui", "Ditolak"] },
+        "catatan_admin": { "type": "string", "maxLength": 400 },
+        "nomor_registrasi": { "type": "string", "maxLength": 120 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kode_tiket", "jenis_layanan", "instansi", "unit_tujuan", "perihal_singkat", "status_tiket", "created_at"]
+    },
+    "JadwalPublik": {
+      "title": "JadwalPublik",
+      "description": "Jadwal keterisian fasilitas publik bebas-PII agar tamu dapat mengecek ketersediaan tanggal dan jam.",
+      "type": "object",
+      "properties": {
+        "fasilitas": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "tgl_pemakaian": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "jam_mulai": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "jam_selesai": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "kegiatan_singkat": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "status_booking": { "type": "string", "enum": ["Disetujui", "Daftar Tunggu"] },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fasilitas", "tgl_pemakaian", "jam_mulai", "jam_selesai", "kegiatan_singkat", "status_booking", "updated_at"]
+    }
+  },
+  "firestore": {
+    "/pegawai/{pegawaiId}": {
+      "schema": { "$ref": "#/entities/Pegawai" },
+      "description": "Koleksi profil pegawai yang terautentikasi."
+    },
+    "/admins/{adminEmail}": {
+      "schema": { "$ref": "#/entities/AdminAccount" },
+      "description": "Registri akun admin/staf berwenang yang dikelola melalui menu Kelola Admin."
+    },
+    "/surat_keluar/{suratId}": {
+      "schema": { "$ref": "#/entities/SuratKeluar" },
+      "description": "Koleksi pencatatan dan manajemen surat keluar SMK Telkom Purwokerto."
+    },
+    "/surat_masuk/{suratId}": {
+      "schema": { "$ref": "#/entities/SuratMasuk" },
+      "description": "Koleksi pencatatan agenda surat masuk."
+    },
+    "/disposisi/{dispId}": {
+      "schema": { "$ref": "#/entities/Disposisi" },
+      "description": "Koleksi disposisi pimpinan terkait surat masuk."
+    },
+    "/booking_fasilitas/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingFasilitas" },
+      "description": "Koleksi jadwal peminjaman fasilitas dan antrian otomatis."
+    },
+    "/permohonan_tamu/{tiketId}": {
+      "schema": { "$ref": "#/entities/PermohonanTamu" },
+      "description": "Kotak masuk pengajuan surat & peminjaman fasilitas dari tamu/umum (berisi PII, khusus dibaca/dikelola Admin)."
+    },
+    "/status_tiket_publik/{tiketId}": {
+      "schema": { "$ref": "#/entities/StatusTiketPublik" },
+      "description": "Cermin status tiket bebas-PII yang dapat dilacak tamu berdasarkan kode tiket tepat."
+    },
+    "/jadwal_publik/{jadwalId}": {
+      "schema": { "$ref": "#/entities/JadwalPublik" },
+      "description": "Cermin jadwal fasilitas publik bebas-PII untuk pengecekan ketersediaan slot oleh tamu."
+    }
+  }
+}
